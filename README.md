@@ -1,130 +1,140 @@
-<h1 align="center">Selamat datang di repository Collegetivity! 👋🏻</h1>
+# Collegetivity
 
-![collegetivity-preview](https://user-images.githubusercontent.com/46257169/171705042-12da6cff-6118-45f9-9349-04d9704ca12a.png)
+Collegetivity is a web workspace for university students, built with Laravel 8. It keeps a class schedule, notes, tasks, bookmarks, photos and files in one place. The interface is in Indonesian.
 
-<p></p>
+![Collegetivity home page](https://user-images.githubusercontent.com/46257169/171705042-12da6cff-6118-45f9-9349-04d9704ca12a.png)
 
-<h4 align="center">Website yang menyediakan workspace bagi para mahasiswa  yang dibuat dengan <a href="https://laravel.com/" target="_blank">Laravel</a>.
-</h4>
+## Status
 
-<p></p>
+December 2026: this repo is kept online as a reference. It is not actively developed, and it may be reworked later. The code was written in October and November 2021. After that, only the README, the licence and small repo files changed.
 
-<p align="center">
-	<img src="https://img.shields.io/github/issues/syauqi/collegetivity?style=flat-square">
-	<img src="https://img.shields.io/github/stars/syauqi/collegetivity?style=flat-square"> 
-	<img src="https://img.shields.io/github/forks/syauqi/collegetivity?style=flat-square">
-	<img src="https://img.shields.io/github/license/syauqi/collegetivity?style=flat-square">
-	<img src="https://img.shields.io/badge/maintained%3F-no-red.svg?style=flat-square">
-	<img src="https://img.shields.io/github/followers/syauqi.svg?style=flat-square&label=followers">
-</p>
+**Do not put this app online as it is.** Some access checks are missing, user input is not cleaned everywhere, and Laravel 8 stopped getting security updates in January 2023. Use it on your own computer to learn from.
 
-<p align="center">
-  <a href="#tentang">Tentang Project</a> •
-  <a href="#fitur">Fitur</a> •
-  <a href="#download">Download & Install</a> •
-  <a href="#dukungan">Dukungan</a> •
-  <a href="#lisensi">Lisensi</a>
-</p>
+## What it does
 
-<p></p>
+Saved per account:
 
-<h2 id="tentang">🎓 Tentang Collegetivity</h2>
+- Class schedule: add, edit and delete courses with lecturer, day, time, class group and credits (SKS)
+- Notes: write notes in a text editor, with an optional picture
+- To-do list: add tasks and mark them as done, which removes them
+- Bookmarks: save links with a title and a description
+- Photo gallery: upload, view, download and delete photos
+- File manager: upload images, PDF and text files, in your own folder or in a folder that all accounts share
 
-Website ini berperan sebagai workspace yang ditujukan bagi para mahasiswa untuk menjadi lebih produktif dan terorganisir. Mempunyai banak fitur seperti mengorganisir jadwal, tugas, to-do list dan banyak lagi.
+Also in the app:
 
-<p></p>
+- Public pages, sign-up, login and a dashboard that shows your schedule, notes and tasks
+- A calendar page that shows dates only
+- Two pages with links to journal and e-book websites
+- Whiteboard, relaxing audio, pomodoro timer and virtual meeting pages. These are other people's websites shown inside a frame, not features of this code
 
-<h2 id="fitur">✨ Fitur Tersedia</h2>
+## Built with
 
-- Landing Page dan Autentikasi
-  - Halaman [homepage, tentang, fitur, kontak]
-  - Autentikasi [daftar dan login]
-- Pengelolaan Data Akademik
-  - Jadwal Pelajaran atau Jadwal Mata Kuliah
-  - Tulisan dan Catatan Pembelajaran
-  - Galeri serta File Manager
-- Fitur Utility
-  - To-do List
-  - Kalender
-  - Bookmark
-- Fitur Penunjang Produktifitas
-  - Whiteboard
-  - Audio Relaxation
-  - Pomodoro Timer
-  - Virtual Meeting
-- Resources
-  - Journal
-  - E-Book
+- PHP and Laravel 8.73.0, with Laravel Breeze 1.4.3 for login
+- MySQL
+- UniSharp Laravel Filemanager 2.3.0 and Intervention Image 2.7.0
+- Bootstrap 4.5 and 4.6, from the Cuba and Landio templates in `public/`
 
-<p></p>
+## Run it locally
 
-<h2 id="demo">🏠 Halaman Demo</h2>
+You need:
 
-Halaman demo dapat anda akses di https://collegetivity.herokuapp.com/ perlu diketahui server dapat tiba tiba mati atau website tidak dapat diakses, oleh karena itu baiknya anda coba di local
+- PHP 8.0 or 8.1. The locked packages do not install on PHP 8.2 or newer
+- The PHP extensions `exif`, `fileinfo`, `gd`, `imagick` and `pdo_mysql`. In XAMPP you may have to turn on `gd` in `php.ini`
+- Composer 2 and MySQL (XAMPP or Laragon is fine)
+- An internet connection, because some fonts and scripts load from other sites
 
-<p></p>
+You do not need Node.js. The CSS and JavaScript files are already in the repo.
 
-<h2 id="syarat">💾 Prasyarat yang Diperlukan</h2>
-
-Berikut adalah daftar layanan dan aplikasi yang wajib dan diperlukan selama anda menjalankan aplikasi learnify jika anda belum menginstall nya maka disarankan untuk menginstall nya terlebih dahulu
-
-- PHP 8 & Web Server [XAMPP, LAMPP, MAMP]
-- Web Browser [Chrome, Firefox, Safari & Opera]
-- Internet [Karena menggunakan banyak CDN]
-
-<p></p>
-
-<h2 id="download">🐱‍💻 Panduan Menjalankan & Install Aplikasi</h2>
-
-Untuk menjalankan aplikasi atau web ini kamu harus install XAMPP atau web server lain dan mempunyai setidaknya satu web browser yang terinstall di komputer anda.
+1. Get the code and install the packages.
 
 ```bash
-# Clone repository ini atau download di
-$ git clone https://github.com/syauqi/collegetivity.git
-
-# Kemudian jalankan command composer install, ini akan menginstall resources yang laravel butuhkan
-$ composer install
-
-# Lakukan copy .env dengan cara ketik command seperti dibawah 
-$ cp .env.example .env
-
-# Generate key juga jangan lupa dengan command dibawah
-$ php artisan key:generate
-
-# Jangan lupa migrate database dengan cara membuat database di phpmyadmin atau aplikasi lainnya yang kalian pakai,
-# lalu jangan lupa untuk mengganti variable DB_DATABASE di file .env yang di folder project
-$ php artisan migrate
-
-# Lalu jalankan aplikasi kalian dengan command dibawah
-$ php artisan serve
-
-# Selamat aplikasi dapat anda nikmati di local!
+git clone https://github.com/syauqi/collegetivity.git
+cd collegetivity
+composer install
 ```
-<p></p>
 
-<h2 id="dukungan">💌 Dukungan</h2>
+If you cannot install `imagick`, use the command below. The app makes its thumbnails with `gd`.
 
-Kalian bisa mendukung saya di platform trakteer! Dukungan kalian akan sangat membantu untuk saya, namun dengan anda star project ini juga sudah sangat membantu lho!
+```bash
+composer install --ignore-platform-req=ext-imagick
+```
 
-<p></p>
+On macOS and Windows, `composer install` can stop with an error at the very end. The last script uses Linux commands. The packages are already installed at that point, so you can go on.
 
-<a href="https://trakteer.id/syaufy" target="_blank"><img id="wse-buttons-preview" src="https://cdn.trakteer.id/images/embed/trbtn-red-5.png" height="40" style="border:0px;height:40px;" alt="Trakteer Saya"></a>
+2. Create the settings file and the app key. In Windows CMD, type `copy` in place of `cp`.
 
-<p></p>
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-<h2 id="kontribusi">🤝 Kontribusi</h2>
+3. Create an empty MySQL database named `collegetivity`. Then open `.env`, change `APP_URL` and check the database lines. The file manager uses `APP_URL` to build its links.
 
-Contributions, issues and feature requests sangat saya apresiasi karena aplikasi ini jauh dari kata sempurna. Jangan ragu untuk pull request dan membuat perubahan pada project ini.
+```ini
+APP_URL=http://127.0.0.1:8000
+DB_DATABASE=collegetivity
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-Berhubung Project ini saya selesaikan sendiri, namun banyak fitur dan banyak hal yang bisa diperbaiki maka bantuan kalian sangat saya apresiasi.
+4. Create the tables and link the upload folder. On Linux, Composer may have made the link already. A message that the link exists is fine.
 
-<p></p>
+```bash
+php artisan migrate
+php artisan storage:link
+```
 
-<h2 id="lisensi">📝 Lisensi</h2>
+5. Start the app.
 
-- Copyright © 2022 SYAUQIZAIDAN KHAIRAN KHALAF
-- Collegetivity adalah aplikasi web open-source yang berlisensi dibawah lisensi MIT
+```bash
+php artisan serve
+```
 
----
+Open http://127.0.0.1:8000/register and create an account. There are no sample accounts.
 
-**<p align="center">Made with ❤️ by SYAUQIZAIDAN KHAIRAN KHALAF</p>**
+## Known limits
+
+- Uploaded files go to a public folder. Do not store private documents in the app.
+- Tasks, bookmarks and photos can be added and deleted, but not edited.
+- A bookmark link can have 42 characters at most.
+- The default picture for notes is not in the repo. Put your own at `storage/app/public/images/thumbnail-default.jpg`. If you edit a note without choosing a picture again, it goes back to the default.
+- Embedded sites can stop working at any time. In December 2026 the Moodly site was down, and LifeAt does not allow other sites to show it in a frame.
+- Some profile pictures come from an outside service that did not answer in December 2026. Some journal links are dead too.
+
+## Credits
+
+- Cuba Admin template by Pixelstrap, for the dashboard
+- Landio template by WebTend, for the public pages
+- [Laravel Filemanager](https://github.com/UniSharp/laravel-filemanager) by UniSharp
+- Embedded sites: Witeboard, Pomofocus, LifeAt, Moodly, Shhhnoise, Poolsuite and SkyOffice
+- Made by Syauqizaidan Khairan Khalaf
+
+## Support
+
+If this project helped you, you can support the author on Trakteer.
+
+<a href="https://trakteer.id/syaufy" target="_blank"><img src="https://cdn.trakteer.id/images/embed/trbtn-red-5.png" height="40" alt="Support on Trakteer"></a>
+
+## License
+
+The author's own code is under the [MIT licence](LICENSE).
+
+The MIT licence does not cover the Cuba and Landio templates, or the images, fonts and libraries that come with them. They keep their own licences. If you want to reuse this project, get your own licence for the templates or replace them.
+
+## Ringkasan (Bahasa Indonesia)
+
+Collegetivity adalah workspace untuk mahasiswa yang dibuat dengan Laravel 8. Isinya jadwal kuliah, catatan, to-do list, bookmark, galeri foto dan file manager.
+
+**Status (Desember 2026):** repo ini tetap online sebagai referensi. Repo ini tidak dikembangkan secara aktif dan mungkin akan dikerjakan ulang nanti. Jangan dipasang di server publik, karena pengecekan aksesnya belum lengkap dan versi Laravel-nya sudah lama. Pakai di komputer sendiri untuk belajar.
+
+**Cara menjalankan:**
+
+1. Siapkan PHP 8.0 atau 8.1 (ekstensi `exif`, `fileinfo`, `gd`, `imagick`, `pdo_mysql`), Composer 2 dan MySQL.
+2. Clone repo ini, lalu jalankan `composer install`. Kalau `imagick` tidak bisa dipasang, tambahkan `--ignore-platform-req=ext-imagick`. Di Windows dan macOS, error di akhir perintah ini bisa muncul, tetapi paketnya sudah terpasang.
+3. Salin `.env.example` menjadi `.env`, lalu jalankan `php artisan key:generate`.
+4. Buat database `collegetivity`, lalu isi `DB_USERNAME`, `DB_PASSWORD` dan `APP_URL=http://127.0.0.1:8000` di `.env`.
+5. Jalankan `php artisan migrate`, `php artisan storage:link`, lalu `php artisan serve`.
+6. Buka http://127.0.0.1:8000/register dan buat akun baru.
+
+Template Cuba dan Landio tidak termasuk lisensi MIT.
